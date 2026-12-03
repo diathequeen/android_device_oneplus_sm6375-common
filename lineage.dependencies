@@ -4,19 +4,15 @@
     "target_path": "hardware/oplus"
   },
   {
-    "repository": "android_kernel_oneplus_sm6375-common",
-    "target_path": "kernel/oneplus/common-sm6375"
+    "repository": "android_kernel_oneplus_sm8650",
+    "target_path": "kernel/oneplus/sm8650"
   },
   {
-    "repository": "android_kernel_oneplus_sm6375-msm",
-    "target_path": "kernel/oneplus/msm-sm6375"
-  }
-  {
-    "repository": "android_kernel_oneplus_sm6375-devicetrees",
-    "target_path": "kernel/oneplus/devicetrees-sm6375"
+    "repository": "android_kernel_oneplus_sm8650-devicetrees",
+    "target_path": "kernel/oneplus/sm8650-devicetrees"
   },
   {
-    "repository": "android_kernel_oneplus_sm6375-modules",
-    "target_path": "kernel/oneplus/modules-sm6375"
+    "repository": "android_kernel_oneplus_sm8650-modules",
+    "target_path": "kernel/oneplus/sm8650-modules"
   }
 ]
