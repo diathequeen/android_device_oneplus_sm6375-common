@@ -118,7 +118,7 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_SOONG_NAMESPACES += \
     vendor/qcom/opensource/commonsys-intf/display \
-    hardware/qcom-caf/sm6375-blair/display
+    hardware/qcom-caf/sm6375-6.1/display
 
 # Doze
 PRODUCT_PACKAGES += \
