@@ -35,10 +35,11 @@ PRODUCT_PACKAGES += \
 BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 34
 
-PRODUCT_PACKAGES += \
-    fstab.qcom
-
 # Init
+PRODUCT_PACKAGES += \
+    fstab.qcom \
+    fstab.qcom.first_stage_ramdisk
+
 PRODUCT_PACKAGES += \
     init.at.class_main.sh \
     init.at.post_boot.sh \
