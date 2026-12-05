@@ -101,77 +101,11 @@ sh_binary {
 }
 
 // Define OPLUS
-prebuilt_etc {
-    name: "init.oplus.bsp_debug.rc",
-    src: "oplus/init.oplus.bsp_debug.rc",
-    sub_dir: "init/hw",
-    device_specific: true,
-}
 
 prebuilt_etc {
-    name: "init.oplus.bt.rc",
-    src: "oplus/init.oplus.bt.rc",
+    name: "init.oplus.rc",
+    src: "init.oplus.rc",
     sub_dir: "init",
-    device_specific: true,
-}
-
-prebuilt_etc {
-    name: "init.oplus.face.rc",
-    src: "oplus/init.oplus.face.rc",
-    device_specific: true,
-}
-
-prebuilt_etc {
-    name: "init.oplus.fingerprints.rc",
-    src: "oplus/init.oplus.fingerprints.rc",
-    device_specific: true,
-}
-
-prebuilt_etc {
-    name: "init.oplus.seccommon.rc",
-    src: "oplus/init.oplus.seccommon.rc",
-    device_specific: true,
-}
-
-prebuilt_etc {
-    name: "init.oplus.sensor.rc",
-    src: "oplus/init.oplus.sensor.rc",
-    sub_dir: "init",
-    device_specific: true,
-}
-
-prebuilt_etc {
-    name: "init.oppo.reserve.rc",
-    src: "oplus/init.oppo.reserve.rc",
-    sub_dir: "init",
-    device_specific: true,
-}
-
-sh_binary {
-    name: "init.oplus.bsp_debug.sh",
-    src: "oplus/init.oplus.bsp_debug.sh",
-    sub_dir: "bin",
-    device_specific: true,
-}
-
-sh_binary {
-    name: "init.oplus.bsp_us_dump.sh",
-    src: "oplus/init.oplus.bsp_us_dump.sh",
-    sub_dir: "bin",
-    device_specific: true,
-}
-
-sh_binary {
-    name: "init.oplus.btChangePermission.sh",
-    src: "oplus/init.oplus.btChangePermission.sh",
-    sub_dir: "bin",
-    device_specific: true,
-}
-
-sh_binary {
-    name: "init.oplus.fingerprints.sh",
-    src: "oplus/init.oplus.fingerprints.sh",
-    sub_dir: "bin",
     device_specific: true,
 }
 
