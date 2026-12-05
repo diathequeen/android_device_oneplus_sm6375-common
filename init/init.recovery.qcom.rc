@@ -28,16 +28,6 @@
 on init
     write /sys/class/backlight/panel0-backlight/brightness 200
     setprop sys.usb.configfs 1
-    # Recovery uses synthetic build properties. Load the installed firmware's
-    # OS version and patch levels before starting KeyMint and Gatekeeper.
-    setprop prepdecrypt.setpatch true
-
-# Vendor init cannot read the non-vendor crypto.ready property. Keep this
-# cross-namespace trigger in the root recovery RC and use Camry's AIDL service
-# names rather than qcom-common's legacy Keymaster/Gatekeeper names.
-on property:crypto.ready=1 && property:vendor.sys.listeners.registered=true
-    start vendor.keymint-qti
-    start vendor.gatekeeper_default
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
@@ -48,11 +38,3 @@ on property:ro.boot.usbcontroller=*
 on fs
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
-
-# Recovery does not start Android's late_start class. Start the stock Oplus
-# vibrator HAL after TWRP has loaded the vendor modules and mounted the vendor
-# partitions, so input haptics do not block waiting for IVibrator/default.
-on property:twrp.modules.loaded=true
-    start vendor.oplus.vibrator
-
-import /init.recovery.qcom_decrypt.rc
