@@ -27,6 +27,13 @@ prebuilt_etc {
     vendor: true,
 }
 
+prebuilt_etc {
+    name: "init.qcom.usb.rc",
+    src: "init.qcom.usb.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
 // Then come regular vendor/bin/sh scripts
 // These scripts are usually located at vendor/bin in your OTA dump...
 
@@ -89,6 +96,13 @@ sh_binary {
 sh_binary {
     name: "init.qcom.sh",
     src: "init.qcom.sh",
+    sub_dir: "bin",
+    vendor: true,
+}
+
+sh_binary {
+    name: "init.qcom.usb.sh",
+    src: "init.qcom.usb.sh",
     sub_dir: "bin",
     vendor: true,
 }
