@@ -762,8 +762,15 @@ vendor/lib64/vendor.qti.imsrtpservice@3.0.so;MODULE_SUFFIX=-vendor
 vendor/lib64/vendor.qti.imsrtpservice@3.1.so;MODULE_SUFFIX=-vendor
 
 # Kernel
-vendor/bin/init.qti.kernel.sh
+vendor/etc/init/hw/init.qti.kernel.test.rc
+system/vendor/etc/msm_irqbalance.conf
+vendor/bin/system_dlkm_modprobe.sh
 vendor/bin/vendor_modprobe.sh
+
+# QCOM Inits
+vendor/etc/init/hw/init.qti.ufs.rc
+vendor/etc/init/hw/init.qcom.test.rc
+vendor/etc/init/hw/init.qcom.factory.rc
 
 # Keymaster
 vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
