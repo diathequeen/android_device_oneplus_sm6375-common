@@ -118,7 +118,6 @@ prebuilt_etc {
     name: "fstab.qcom",
     src: "fstab.qcom",
     vendor: true,
-    vendor_ramdisk_available: true, // Thus we define that recovery or vendor_boot can access it.
 }
 
 prebuilt_first_stage_ramdisk {
@@ -126,7 +125,7 @@ prebuilt_first_stage_ramdisk {
     src: "fstab.qcom",
     filename: "fstab.qcom",
     vendor_ramdisk: true,
-    install_in_root: true,
+    install_in_root: true, // Some bootloaders still demand an fstab copy for vendor_ramdisk instead of passing vendor_ramdisk_available: true.
 }
 
 // Define init.recovery.qcom
