@@ -4,14 +4,20 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Generic ramdisk allow list
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+
+# Project ID Quota
+$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Virtual A/B
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
-# Storage
-$(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
-
-# A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+# Setup dalvik vm configs.
+$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
@@ -61,17 +67,7 @@ PRODUCT_PACKAGES += \
 
 # OPLUS Inits
 PRODUCT_PACKAGES += \
-    init.oplus.bsp_debug.rc \
-    init.oplus.bsp_debug.sh \
-    init.oplus.bsp_us_dump.sh \
-    init.oplus.bt.rc \
-    init.oplus.btChangePermission.sh \
-    init.oplus.face.rc \
-    init.oplus.fingerprints.rc \
-    init.oplus.fingerprints.sh \
-    init.oplus.seccommon.rc \
-    init.oplus.sensor.rc \
-    init.oppo.reserve.rc
+    init.oplus.rc
 
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
