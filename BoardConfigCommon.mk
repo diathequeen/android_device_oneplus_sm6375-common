@@ -92,6 +92,7 @@ BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_CMDLINE := \
     log_buf_len=2M \
     msm_rtb.filter=0x237 \
+    printk.devkmsg=on \
     iptable_raw.raw_before_defrag=1 \
     ip6table_raw.raw_before_defrag=1 \
     swinfo.fingerprint=$(LINEAGE_VERSION) \
@@ -114,7 +115,7 @@ PRODUCT_COPY_FILES += \
 	$(PREBUILT_PATH)/images/kernel:kernel
 
 # Kernel modules
-GKI_VERSION := 6.1.193-g1c2fbfea5d1d-dirty
+GKI_VERSION := 6.1.193-Diamonds-BlairQueenSU-g707c49427094
 DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_dlkm
 RAMDISK_MODULES_PATH := $(PREBUILT_PATH)/modules/vendor_boot
 SYSTEM_DLKM_MODULES_PATH := $(PREBUILT_PATH)/modules/system_dlkm/$(GKI_VERSION)
