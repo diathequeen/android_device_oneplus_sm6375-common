@@ -964,3 +964,13 @@ on property:vendor.opengles.version=*
 #Set gpu available frequencies property
 on property:vendor.gpu.available_frequencies=*
     setprop ro.vendor.gpu.available_frequencies ${vendor.gpu.available_frequencies}
+
+# Debug
+on init
+    mkdir /metadata/dbg 0777 root root
+    copy /proc/mounts /metadata/dbg/mounts_init.txt
+
+on post-fs
+    copy /proc/mounts /metadata/dbg/mounts_postfs.txt
+    copy /system/bin/hwservicemanager /metadata/dbg/hwsm_copy
+    copy /system/bin/linker64 /metadata/dbg/linker64_copy
