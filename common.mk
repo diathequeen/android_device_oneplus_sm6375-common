@@ -22,7 +22,7 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
     POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-    FILESYSTEM_TYPE_system=erofs \
+    FILESYSTEM_TYPE_system=ext4 \
     POSTINSTALL_OPTIONAL_system=true
 
 AB_OTA_POSTINSTALL_CONFIG += \
@@ -47,10 +47,6 @@ PRODUCT_PACKAGES += \
     fstab.qcom.first_stage_ramdisk
 
 PRODUCT_PACKAGES += \
-    init.at.class_main.sh \
-    init.at.post_boot.sh \
-    init.at.qcom.rc \
-    init.at.target.rc \
     init.class_main.sh \
     init.kernel.post_boot-blair.sh \
     init.kernel.post_boot-holi.sh \
@@ -60,14 +56,14 @@ PRODUCT_PACKAGES += \
     init.qcom.rc \
     init.qcom.sh \
     init.qti.kernel.rc \
-    init.qti.kernel.sh \
     init.recovery.qcom.rc \
     init.target.rc \
     ueventd.qcom.rc
 
 # OPLUS Inits
 PRODUCT_PACKAGES += \
-    init.oplus.rc
+    init.oplus.rc \
+    ueventd.oplus.rc
 
 # Audio
 $(call soong_config_set,android_hardware_audio,run_64bit,true)
@@ -103,6 +99,11 @@ PRODUCT_PACKAGES += \
     libqcomvoiceprocessing \
     libsndcardparser \
     libvolumelistener
+
+AUDIO_HAL_DIR := hardware/qcom-caf/sm6375-6.1/audio/primary-hal
+CONFIG_HAL_SRC_DIR := $(AUDIO_HAL_DIR)/configs/blair
+CONFIG_PAL_SRC_DIR := $(AUDIO_HAL_DIR)/../pal/configs/blair
+QCV_FAMILY_SKUS := blair
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
