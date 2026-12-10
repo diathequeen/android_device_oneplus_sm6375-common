@@ -74,7 +74,7 @@ LOC_HIDL_VERSION := 4.0
 
 # VINTF
 DEVICE_MANIFEST_SKUS := blair
-DEVICE_MANIFEST_BLAIR_FILES := $(COMMON_PATH)/vintf/manifest.xml
+DEVICE_MANIFEST_BLAIR_FILES := $(COMMON_PATH)/vintf/manifest_blair.xml
 
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
