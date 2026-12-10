@@ -31,20 +31,6 @@ prebuilt_etc {
 // These scripts are usually located at vendor/bin in your OTA dump...
 
 sh_binary {
-    name: "init.at.class_main.sh",
-    src: "init.at.class_main.sh",
-    sub_dir: "bin",
-    vendor: true,
-}
-
-sh_binary {
-    name: "init.at.post_boot.sh",
-    src: "init.at.post_boot.sh",
-    sub_dir: "bin",
-    vendor: true,
-}
-
-sh_binary {
     name: "init.class_main.sh",
     src: "init.class_main.sh",
     sub_dir: "bin",
@@ -93,19 +79,19 @@ sh_binary {
     vendor: true,
 }
 
-sh_binary {
-    name: "init.qti.kernel.sh",
-    src: "init.qti.kernel.sh",
-    sub_dir: "bin",
-    vendor: true,
-}
-
 // Define OPLUS
 
 prebuilt_etc {
     name: "init.oplus.rc",
     src: "init.oplus.rc",
     sub_dir: "init",
+    device_specific: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.oplus.rc",
+    filename: "ueventd.rc",
+    src: "ueventd.oplus.rc",
     device_specific: true,
 }
 
