@@ -7,20 +7,6 @@
 // These scripts are usually located at vendor/etc/init in your OTA dump...
 
 prebuilt_etc {
-    name: "init.at.qcom.rc",
-    src: "init.at.qcom.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "init.at.target.rc",
-    src: "init.at.target.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
     name: "init.qti.kernel.rc",
     src: "init.qti.kernel.rc",
     sub_dir: "init/hw",
