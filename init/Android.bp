@@ -3,44 +3,10 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-// First, lets define init.rc scripts...
-// These scripts are usually located at vendor/etc/init in your OTA dump...
-
-prebuilt_etc {
-    name: "init.at.qcom.rc",
-    src: "init.at.qcom.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
-prebuilt_etc {
-    name: "init.at.target.rc",
-    src: "init.at.target.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
 prebuilt_etc {
     name: "init.qti.kernel.rc",
     src: "init.qti.kernel.rc",
     sub_dir: "init/hw",
-    vendor: true,
-}
-
-// Then come regular vendor/bin/sh scripts
-// These scripts are usually located at vendor/bin in your OTA dump...
-
-sh_binary {
-    name: "init.at.class_main.sh",
-    src: "init.at.class_main.sh",
-    sub_dir: "bin",
-    vendor: true,
-}
-
-sh_binary {
-    name: "init.at.post_boot.sh",
-    src: "init.at.post_boot.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
@@ -109,16 +75,19 @@ prebuilt_etc {
     device_specific: true,
 }
 
-// Also, lets define fstab.
-// It usually locates at vendor/etc and mounts partitions at boot.
-// Needed in every case!
-// P.S. For custom ROM with OPPO devices you will need to deprecate my_* partitions from fstab. Do it carefully, a missed flag can cause problems with partitions mounting.
+prebuilt_etc {
+    name: "ueventd.oplus.rc",
+    filename: "ueventd.rc",
+    src: "ueventd.oplus.rc",
+    device_specific: true,
+}
+
 
 prebuilt_etc {
     name: "fstab.qcom",
     src: "fstab.qcom",
     vendor: true,
-}
+} // Define fstab
 
 prebuilt_first_stage_ramdisk {
     name: "fstab.qcom.first_stage_ramdisk",
@@ -127,9 +96,6 @@ prebuilt_first_stage_ramdisk {
     vendor_ramdisk: true,
     install_in_root: true, // Some bootloaders still demand an fstab copy for vendor_ramdisk instead of passing vendor_ramdisk_available: true.
 }
-
-// Define init.recovery.qcom
-// We need this to mount bootdevice etc..
 
 prebuilt_etc {
     name: "init.qcom.rc",
