@@ -50,6 +50,11 @@ TARGET_PROVIDES_AUDIO_HAL := true
 TARGET_PROVIDES_LIBAGM := true
 TARGET_PROVIDES_LIBAR_PAL := true
 
+AUDIO_HAL_DIR := hardware/qcom-caf/sm6375-6.1/audio/primary-hal
+CONFIG_HAL_SRC_DIR := $(AUDIO_HAL_DIR)/configs/blair
+CONFIG_PAL_SRC_DIR := $(AUDIO_HAL_DIR)/../pal/configs/blair
+QCV_FAMILY_SKUS := blair holi
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := blair
 TARGET_NO_BOOTLOADER := true
@@ -73,13 +78,24 @@ BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
 LOC_HIDL_VERSION := 4.0
 
 # VINTF
-DEVICE_MANIFEST_SKUS := blair
-DEVICE_MANIFEST_BLAIR_FILES := $(COMMON_PATH)/vintf/manifest_blair.xml
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
+    hardware/oplus/vintf/device_framework_matrix.xml \
+    $(COMMON_PATH)/vintf/compatibility_matrix.device_oplus.xml \
+    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
+
+DEVICE_FRAMEWORK_MANIFEST_FILE += device/oneplus/sm6375-common/vintf/framework_manifest.xml
+
+DEVICE_MANIFEST_FILE := \
+    $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa.xml \
+    $(AUDIO_HAL_DIR)/configs/common/manifest_non_qmaa_extn.xml \
+    $(COMMON_PATH)/vintf/manifest_blair.xml
 
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
-    $(COMMON_PATH)/vintf/compatibility_matrix.device.xml \
-    hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
+
+DEVICE_MANIFEST_FILE += \
+    $(COMMON_PATH)/vintf/network_manifest.xml
+ODM_MANIFEST_FILES := \
+    $(COMMON_PATH)/vintf/network_manifest_odm.xml
 
 # Metadata
 BOARD_USES_METADATA_PARTITION := true
