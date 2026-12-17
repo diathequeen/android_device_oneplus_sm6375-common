@@ -76,6 +76,7 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+module.add_proprietary_file('proprietary-files-phone.txt') # add a separate list for telemetry etc., make things easier
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)
