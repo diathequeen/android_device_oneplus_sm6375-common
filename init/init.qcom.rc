@@ -65,21 +65,6 @@ import /vendor/etc/init/hw/init.qcom.test.rc
 import /vendor/etc/init/hw/init.target.rc
 import /vendor/etc/init/hw/init.qcom.factory.rc
 
-#ifdef OPLUS_FEATURE_WIFI_FTM
-#KongXianghui@CONNECTIVITY.WiFi.HARDWARE.FTM.6262708 , 2023/11/17, Add for : init.oplus.wifi.rc
-import /odm/etc/init/hw/init.oplus.wifi.rc
-#endif /* OPLUS_FEATURE_WIFI_FTM*/
-
-#ifdef OPLUS_FEATURE_SENSOR_DRIVER
-#Fei.Mo@PSW.BSP.Sensor 2018/03/20, Add for init.oplus.sensor.rc
-import /odm/etc/init/init.oplus.sensor.rc
-#endif /*OPLUS_FEATURE_SENSOR_DRIVER*/
-
-#ifdef OPLUS_BUG_STABILITY
-#Author: yanghao@BSP.Kernel.Stability, 2021-10-1, Add for import init.oplus.bsp_debug.rc
-import /odm/etc/init/hw/init.oplus.bsp_debug.rc
-#endif /*OPLUS_BUG_STABILITY*/
-
 on early-init
     mount tracefs tracefs /sys/kernel/tracing
     chmod 0755 /sys/kernel/tracing
@@ -268,7 +253,6 @@ on boot
     # Create vpp directory
     mkdir /mnt/vendor/persist/vpp 0770 media media
 
-
     # Create hvdcp_opti directory
     mkdir /mnt/vendor/persist/hvdcp_opti 0770 root system
 
@@ -302,7 +286,6 @@ on post-fs-data
 
     #Create folder of camera
     mkdir /data/vendor/camera 0770 camera camera
-
 
     #Create directory for tftp
     mkdir /data/vendor/tombstones 0771 system system
@@ -740,11 +723,6 @@ service qcom-sh /vendor/bin/init.qcom.sh
     user root
     group root system radio
     oneshot
-# Remove since is deprecated but throws AVC denial.
-# service crashdata-sh /vendor/bin/init.qcom.crashdata.sh
-#    class late_start
-#    user root
-#    oneshot
 
 service qcom-post-boot /vendor/bin/init.qcom.post_boot.sh
     class late_start
@@ -846,8 +824,10 @@ service qlogd /system/xbin/qlogd
     socket qlogd stream 0662 system system
     class main
     disabled
+
 on property:persist.sys.qlogd=1
     start qlogd
+
 on property:persist.sys.qlogd=0
     stop qlogd
 
@@ -937,16 +917,6 @@ service vendor.hbtp /vendor/bin/hbtp_daemon
      group system
      capabilities SYS_NICE
      disabled
-
-#ifndef OPLUS_FEATURE_SENSOR_DRIVER
-#Nanwei.Deng@PSW.BSP.POWER 2018/11/21 add to remove the useless chre for power.
-#service chre /vendor/bin/chre
-#    class late_start
-#    user system
-#    group system
-#    socket chre seqpacket 0660 root system
-#    shutdown critical
-#endif /*OPLUS_FEATURE_SENSOR_DRIVER*/
 
 on property:vendor.chre.enabled=0
    stop chre
