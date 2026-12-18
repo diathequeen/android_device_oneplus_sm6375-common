@@ -208,9 +208,3 @@ on property:sys.boot_completed=1
 on property:sys.shutdown.requested=*
     write /sys/module/rcutree/parameters/enable_rcu_lazy N
     write /dev/kmsg "Disable Lazy RCU when shutdown for Android"
-
-#ifdef OPLUS_FEATURE_POWER
-#//2023/09/12 for hightempaging
-on property:ro.oplus.image.my_engineering.type=hightempaging
-    write /sys/devices/system/cpu/cpu7/online 0
-#endif /* OPLUS_FEATURE_POWER */
