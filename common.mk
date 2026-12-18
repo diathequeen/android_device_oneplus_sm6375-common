@@ -43,8 +43,8 @@ PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Init
 PRODUCT_PACKAGES += \
-    fstab.qcom \
-    fstab.qcom.first_stage_ramdisk
+    fstab.default \
+    fstab.default.vendor_ramdisk
 
 PRODUCT_PACKAGES += \
     init.class_main.sh \
@@ -164,10 +164,6 @@ PRODUCT_PACKAGES += \
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
-
-# Keymint
-PRODUCT_PACKAGES += \
-    android.hardware.hardware_keystore_V3.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml \
