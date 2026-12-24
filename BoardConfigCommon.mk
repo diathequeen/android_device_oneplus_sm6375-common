@@ -185,11 +185,9 @@ TARGET_BOARD_PLATFORM := blair
 BOARD_USES_QCOM_HARDWARE := true
 
 # Properties
-TARGET_SYSTEM_PROP += $(COMMON_PATH)/properties/system.prop
 TARGET_VENDOR_PROP += $(COMMON_PATH)/properties/vendor.prop
 TARGET_PRODUCT_PROP += $(COMMON_PATH)/properties/product.prop
 TARGET_SYSTEM_EXT_PROP += $(COMMON_PATH)/properties/system_ext.prop
-TARGET_SYSTEM_DLKM_PROP += $(COMMON_PATH)/properties/system_dlkm.prop
 TARGET_ODM_PROP += $(COMMON_PATH)/properties/odm.prop
 
 # Recovery
