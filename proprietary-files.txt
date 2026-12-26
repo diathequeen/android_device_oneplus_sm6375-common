@@ -775,7 +775,6 @@ vendor/etc/init/hw/init.qcom.test.rc
 vendor/etc/init/hw/init.qcom.factory.rc
 
 # Keymaster
-vendor/bin/hw/android.hardware.keymaster@4.0-service-qti
 vendor/lib64/libkeymasterdeviceutils.so
 vendor/lib64/libkeymasterprovision.so
 vendor/lib64/libkeymasterutils.so
