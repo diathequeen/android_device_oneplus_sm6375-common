@@ -66,7 +66,7 @@ sh_binary {
     vendor: true,
 }
 
-// Define OPLUS
+// comment define OPlus thingies since my blindness is helpless.
 
 prebuilt_etc {
     name: "init.oplus.rc",
@@ -82,6 +82,7 @@ prebuilt_etc {
     device_specific: true,
 }
 
+// I am fucking blind so I need to keep really important things commented. For example I fucked up with ueventd.qcom.rc placing.
 
 prebuilt_etc {
     name: "fstab.default",
@@ -113,7 +114,7 @@ prebuilt_etc {
 
 prebuilt_etc {
     name: "ueventd.qcom.rc",
+    filename: "ueventd.rc", // FILENAME DEFINE, NOT FUCKING SUB_DIR OMG
     src: "ueventd.qcom.rc",
-    sub_dir: "etc/ueventd.qcom.rc",
     vendor: true,
 }
