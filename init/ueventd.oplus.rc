@@ -29,3 +29,7 @@ firmware_directories /mnt/vendor/persist/display/
 /dev/block/bootdevice/by-name/oplusreserve5    0660    root    system
 /dev/block/sdf5   0660   root     system
 /dev/block/sdf6   0660   root     system
+
+# USB
+/sys/bus/platform/devices/4e00000.ssusb dynamic_disable 0220    root    usb
+# Stock odm/etc/ueventd.rc has usb declaration. Might wanna use it here too
