@@ -66,12 +66,19 @@ on early-init
     write /proc/sys/kernel/printk_devkmsg ratelimited
     export MEMTAG_OPTIONS off
 
+service kmsg_logcat /system/bin/logcat -b crash,main,system -f /dev/kmsg SurfaceFlinger:V DEBUG:V *:E
+    user root
+    group root log
+    seclabel u:r:su:s0
+    disabled
+
 on init
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     chmod 0660 /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8
     start logd
+    start kmsg_logcat
 
 on early-fs
     start vold
