@@ -63,7 +63,7 @@
 import /vendor/etc/init/hw/init.qti.kernel.rc
 
 on early-init
-    write /proc/sys/kernel/printk_devkmsg ratelimited
+    write /proc/sys/kernel/printk_devkmsg on
     export MEMTAG_OPTIONS off
 
 service kmsg_logcat /system/bin/logcat -b crash,main,system -f /dev/kmsg SurfaceFlinger:V DEBUG:V *:E
