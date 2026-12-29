@@ -66,10 +66,11 @@ on early-init
     write /proc/sys/kernel/printk_devkmsg on
     export MEMTAG_OPTIONS off
 
-service kmsg_logcat /system/bin/logcat -b crash,main,system -f /dev/kmsg SurfaceFlinger:V DEBUG:V *:E
+service kmsg_logcat /system/bin/logcat -b crash,main,system SurfaceFlinger:V SDM:V DEBUG:V *:E
     user root
     group root log
     seclabel u:r:su:s0
+    stdio_to_kmsg
     disabled
 
 on init
