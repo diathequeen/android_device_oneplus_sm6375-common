@@ -3,66 +3,51 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-prebuilt_etc {
-    name: "init.qti.kernel.rc",
-    src: "init.qti.kernel.rc",
-    sub_dir: "init/hw",
-    vendor: true,
-}
-
 sh_binary {
     name: "init.class_main.sh",
     src: "init.class_main.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.kernel.post_boot-blair.sh",
     src: "init.kernel.post_boot-blair.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.kernel.post_boot-holi.sh",
     src: "init.kernel.post_boot-holi.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.kernel.post_boot.sh",
     src: "init.kernel.post_boot.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.early_boot.sh",
     src: "init.qcom.early_boot.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.post_boot.sh",
     src: "init.qcom.post_boot.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qcom.sh",
     src: "init.qcom.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
 sh_binary {
     name: "init.qti.kernel.sh",
     src: "init.qti.kernel.sh",
-    sub_dir: "bin",
     vendor: true,
 }
 
@@ -103,6 +88,13 @@ prebuilt_etc {
     src: "init.recovery.qcom.rc",
     sub_dir: "init",
     recovery: true,
+}
+
+prebuilt_etc {
+    name: "init.qti.kernel.rc",
+    src: "init.qti.kernel.rc",
+    sub_dir: "init/hw",
+    vendor: true,
 }
 
 prebuilt_etc {
