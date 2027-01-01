@@ -7,7 +7,8 @@ sh_binary {
     name: "init.class_main.sh",
     src: "init.class_main.sh",
     vendor: true,
-}
+} // sh_binary puts .sh inside bin automatically, no need to define sub dirs unless it's in vendor/bin/hw,
+// only need to match the partition right, device_specific is odm vendor is vendor
 
 sh_binary {
     name: "init.kernel.post_boot-blair.sh",
@@ -51,7 +52,7 @@ sh_binary {
     vendor: true,
 }
 
-// comment define OPlus thingies since my blindness is helpless.
+// define OPlus thingies since my blindness is helpless.
 
 prebuilt_etc {
     name: "init.oplus.rc",
